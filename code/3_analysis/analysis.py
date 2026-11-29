@@ -243,7 +243,7 @@ NUM["tests"] = {f"{r.a}-{r.b}": dict(d=round(r.d, 3), W=r.W, L=r.L, higher=r.hig
                                      ci=[round(r.hlo, 3), round(r.hhi, 3)], fam_pos=r.fam_pos,
                                      p_holm=None if np.isnan(r.p_holm) else round(r.p_holm, 4)) for r in TS.itertuples()}
 LBL = {"Conf": "Confidence", "Ent": "Entropy", "EVSE": "EVSE", "H_SC": "Self-consistency + confidence",
-       "H_Pert": "Perturbation + confidence", "CF": "Confidence (FP16, reference)", "D": "QVRP-Discrete", "S": "QVRP-Soft",
+       "H_Pert": "Perturbation + confidence", "CF": "Confidence (16-bit, reference)", "D": "QVRP-Discrete", "S": "QVRP-Soft",
        "Pr": "QVRP-Prob", "SC": "Self-consistency", "Pert": "Perturbation"}
 
 
@@ -379,7 +379,7 @@ for a, c in DEP:
     dep[f"{a}-{c}"] = dict(d=round(x.mean(), 3), shared=[round(s_lo, 3), round(s_hi, 3)], family=[round(f_lo, 3), round(f_hi, 3)],
                            fam_pos=int((fam > 0).sum()), lofo=[round(min(lofo), 3), round(max(lofo), 3)], p_shared=round(p_sh, 4))
     name = {"H": "QVRP-Hybrid", "D": "QVRP-Discrete"}[a] + " vs. " + {"Conf": "confidence", "H_SC": "SC + confidence",
-            "H_Pert": "perturbation + confidence", "CF": "FP16 confidence", "SC": "self-consistency", "Pert": "perturbation"}[c]
+            "H_Pert": "perturbation + confidence", "CF": "16-bit confidence", "SC": "self-consistency", "Pert": "perturbation"}[c]
     rows.append(row([name, sgn(x.mean()), f"[{sgn(s_lo)}, {sgn(s_hi)}]", f"[{sgn(f_lo)}, {sgn(f_hi)}]", f"{int((fam > 0).sum())}/5",
                      f"[{sgn(min(lofo))}, {sgn(max(lofo))}]"]))
 save("tab_depend", pd.DataFrame(dep).T, rows)
@@ -443,7 +443,7 @@ NUM["err_H_vs_Conf"] = dict(d=round(float((SPw["H"].err_auroc - SPw["Conf"].err_
                             p=round(float(wilcoxon(SPw["H"].err_auroc, SPw["Conf"].err_auroc).pvalue), 4))
 NUM["base_div_mean"] = round(100 * np.mean([FR[m][1].mean() for m in MODELS]), 2)
 SELT = [("QVRP-Hybrid", "H"), ("Confidence", "Conf"), ("SC + confidence", "H_SC"), ("Perturbation + confidence", "H_Pert"),
-        ("QVRP-Discrete", "D"), ("Self-consistency", "SC"), ("Perturbation", "Pert"), ("Confidence (FP16, reference)", "CF"), ("Random", "Random")]
+        ("QVRP-Discrete", "D"), ("Self-consistency", "SC"), ("Perturbation", "Pert"), ("Confidence (16-bit, reference)", "CF"), ("Random", "Random")]
 rows = [row([n, f"{SPm.at[s, 'aurc']:.4f}", f"{SPm.at[s, 'div80']:.2f}", f"{SPm.at[s, 'div50']:.2f}",
              f3(SPm.at[s, "err_auroc"]), f"{SPm.at[s, 'acc80']:.2f}"]) for n, s in SELT]
 save("tab_selective", SPm, rows)
