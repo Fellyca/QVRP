@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,2.1836109161376953,2.197641472,2.372796416,llama-3.2-3b,coresident
+B,2.071265459060669,2.197641472,4.616120832,llama-3.2-3b,coresident
+C,2.0690078735351562,2.197641472,6.986236928,llama-3.2-3b,coresident

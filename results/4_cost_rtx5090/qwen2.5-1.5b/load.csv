@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,7.445207357406616,1.122135296,1.543714304,qwen2.5-1.5b,coresident
+B,1.0998008251190186,1.122135296,2.484829696,qwen2.5-1.5b,coresident
+C,1.22129487991333,1.122135296,3.575363584,qwen2.5-1.5b,coresident

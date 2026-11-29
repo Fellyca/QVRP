@@ -1,0 +1,38 @@
+60 soal (10 per dataset), GPU: NVIDIA GeForce RTX 5090
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 4 MiB, 32607 MiB, 0 %
+
+
+================================================================================
+[04:49:46] qwen2.5-1.5b (Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e)
+================================================================================
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 12.40it/s]Fetching 7 files: 100%|██████████| 7/7 [00:07<00:00,  1.05s/it]
+[04:49:54] unduhan selesai (0.1 mnt)
+[04:50:02] varian A dimuat: 7.4 s, bobot 1.12 GB
+[04:50:03] varian B dimuat: 1.1 s, bobot 1.12 GB
+[04:50:04] varian C dimuat: 1.2 s, bobot 1.12 GB
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[04:50:25] A_only: median 0.15 s per soal
+[04:50:34] B_only: median 0.15 s per soal
+[04:50:43] C_only: median 0.15 s per soal
+[04:51:10] qvrp_sequential: median 0.45 s per soal
+[04:51:59] qvrp_concurrent: median 0.84 s per soal
+[04:52:17] self_consistency: median 0.30 s per soal
+[04:52:43] perturbation: median 0.45 s per soal
+[04:52:45] throughput_A_only: 37.68 soal per detik
+[04:52:50] throughput_qvrp_sequential: 12.88 soal per detik
+[04:52:53] throughput_self_consistency: 18.17 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60   9.239           0.154             0.155          0.157              14.895        3.587                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60   9.010           0.150             0.155          0.158              14.752        3.587                     0.0             ABC            NaN                          NaN              0.975
+coresident                      C_only 60   8.592           0.143             0.145          0.147              14.275        3.585                     0.0             ABC            NaN                          NaN              0.930
+coresident             qvrp_sequential 60  26.678           0.445             0.454          0.460              44.074        3.587                     0.0             ABC            NaN                          NaN              2.888
+coresident             qvrp_concurrent 60  48.969           0.816             0.840          0.892              71.425        3.695                     0.0             ABC            NaN                          NaN              5.300
+coresident            self_consistency 60  17.904           0.298             0.301          0.314              31.001        3.641                     0.0             ABC            NaN                          NaN              1.938
+coresident                perturbation 60  26.593           0.443             0.451          0.463              44.825        3.616                     0.0             ABC            NaN                          NaN              2.878
+coresident           throughput_A_only 60   1.593             NaN               NaN            NaN               3.113        4.114                     0.0             NaN         37.677                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   4.657             NaN               NaN            NaN              12.178        4.842                     0.0             NaN         12.884                          NaN                NaN
+coresident throughput_self_consistency 60   3.302             NaN               NaN            NaN               9.550        4.901                     0.0             NaN         18.170                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.241             0.156          0.457                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.567
+[04:52:53] cache Qwen/Qwen2.5-1.5B-Instruct dihapus
+[04:52:53] ringkasan semua model: /workspace/qvrp_cost/out_direct/cost_all.csv

@@ -1,0 +1,56 @@
+[
+ {
+  "key": "qwen2.5-1.5b",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "loader": "causal"
+ },
+ {
+  "key": "qwen2.5-3b",
+  "repo": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "loader": "causal"
+ },
+ {
+  "key": "llama-3.2-3b",
+  "repo": "unsloth/Llama-3.2-3B-Instruct",
+  "revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+  "loader": "causal"
+ },
+ {
+  "key": "phi-3.5-mini",
+  "repo": "microsoft/Phi-3.5-mini-instruct",
+  "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+  "loader": "causal"
+ },
+ {
+  "key": "mistral-7b-v0.3",
+  "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "loader": "causal"
+ },
+ {
+  "key": "qwen2.5-7b",
+  "repo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "loader": "causal"
+ },
+ {
+  "key": "gemma-3-12b",
+  "repo": "google/gemma-3-12b-it",
+  "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "loader": "gemma3"
+ },
+ {
+  "key": "phi-3-medium",
+  "repo": "microsoft/Phi-3-medium-4k-instruct",
+  "revision": "48d87cd5e0523b430d77e93becd3655cd6897230",
+  "loader": "causal"
+ },
+ {
+  "key": "qwen2.5-14b",
+  "repo": "Qwen/Qwen2.5-14B-Instruct",
+  "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "loader": "causal"
+ }
+]

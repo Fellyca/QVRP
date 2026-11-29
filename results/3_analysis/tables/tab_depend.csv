@@ -1,0 +1,7 @@
+,d,shared,family,fam_pos,lofo,p_shared
+H-Conf,0.024,"[np.float64(0.018), np.float64(0.03)]","[np.float64(0.013), np.float64(0.039)]",5,"[np.float64(0.022), np.float64(0.028)]",0.0005
+H-H_SC,0.032,"[np.float64(0.025), np.float64(0.039)]","[np.float64(0.02), np.float64(0.049)]",5,"[np.float64(0.029), np.float64(0.035)]",0.0005
+H-H_Pert,0.039,"[np.float64(0.03), np.float64(0.049)]","[np.float64(0.025), np.float64(0.06)]",5,"[np.float64(0.035), np.float64(0.045)]",0.0005
+H-CF,0.027,"[np.float64(0.016), np.float64(0.038)]","[np.float64(0.007), np.float64(0.048)]",5,"[np.float64(0.023), np.float64(0.03)]",0.0005
+D-SC,0.132,"[np.float64(0.113), np.float64(0.15)]","[np.float64(0.064), np.float64(0.202)]",5,"[np.float64(0.111), np.float64(0.157)]",0.0005
+D-Pert,0.075,"[np.float64(0.053), np.float64(0.098)]","[np.float64(0.041), np.float64(0.118)]",5,"[np.float64(0.069), np.float64(0.084)]",0.0005

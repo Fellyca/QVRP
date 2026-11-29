@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,24.415319681167603,7.473244416,13.78720256,phi-3-medium,coresident
+B,25.803957223892212,7.473244416,16.179181056,phi-3-medium,coresident
+C,24.278579473495483,7.473244416,24.495460352,phi-3-medium,coresident

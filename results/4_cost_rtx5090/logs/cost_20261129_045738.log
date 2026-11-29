@@ -1,0 +1,260 @@
+60 soal (10 per dataset), GPU: NVIDIA GeForce RTX 5090
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 4 MiB, 32607 MiB, 0 %
+
+[04:57:43] qwen2.5-1.5b sudah selesai, dilewati
+
+================================================================================
+[04:57:43] qwen2.5-3b (Qwen/Qwen2.5-3B-Instruct @ aa8e725379)
+================================================================================
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:06<00:00,  1.14it/s]Fetching 9 files: 100%|██████████| 9/9 [00:09<00:00,  1.10s/it]
+[04:57:53] unduhan selesai (0.2 mnt)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.29s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.53s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.65s/it]
+[04:58:00] varian A dimuat: 7.0 s, bobot 2.01 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.54s/it]
+[04:58:06] varian B dimuat: 5.4 s, bobot 2.01 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.50s/it]
+[04:58:11] varian C dimuat: 5.5 s, bobot 2.01 GB
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[04:58:37] A_only: median 0.12 s per soal
+[04:58:46] B_only: median 0.11 s per soal
+[04:58:55] C_only: median 0.11 s per soal
+[04:59:21] qvrp_sequential: median 0.42 s per soal
+[05:00:08] qvrp_concurrent: median 0.68 s per soal
+[05:00:28] self_consistency: median 0.33 s per soal
+[05:00:55] perturbation: median 0.39 s per soal
+[05:00:57] throughput_A_only: 30.73 soal per detik
+[05:01:02] throughput_qvrp_sequential: 10.34 soal per detik
+[05:01:07] throughput_self_consistency: 13.53 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60   9.264           0.154             0.120          0.209              17.820        6.399                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60   8.939           0.149             0.115          0.204              17.414        6.399                     0.0             ABC            NaN                          NaN              0.965
+coresident                      C_only 60   8.411           0.140             0.105          0.193              16.781        6.396                     0.0             ABC            NaN                          NaN              0.908
+coresident             qvrp_sequential 60  26.441           0.441             0.419          0.596              52.161        6.399                     0.0             ABC            NaN                          NaN              2.854
+coresident             qvrp_concurrent 60  46.945           0.782             0.685          1.115              77.756        6.558                     0.0             ABC            NaN                          NaN              5.067
+coresident            self_consistency 60  19.624           0.327             0.328          0.440              39.563        6.459                     0.0             ABC            NaN                          NaN              2.118
+coresident                perturbation 60  26.695           0.445             0.394          0.609              53.316        6.427                     0.0             ABC            NaN                          NaN              2.882
+coresident           throughput_A_only 60   1.953             NaN               NaN            NaN               6.260        7.025                     0.0             NaN         30.727                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   5.801             NaN               NaN            NaN              19.994        7.964                     0.0             NaN         10.343                          NaN                NaN
+coresident throughput_self_consistency 60   4.434             NaN               NaN            NaN              17.089        7.995                     0.0             NaN         13.532                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.243             0.203          0.506                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.572
+[05:01:07] cache Qwen/Qwen2.5-3B-Instruct dihapus
+
+================================================================================
+[05:01:07] llama-3.2-3b (unsloth/Llama-3.2-3B-Instruct @ 006f5dcd13)
+================================================================================
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:04<00:00,  1.95it/s]Fetching 9 files: 100%|██████████| 9/9 [00:07<00:00,  1.19it/s]
+[05:01:15] unduhan selesai (0.1 mnt)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.18it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.08it/s]
+[05:01:18] varian A dimuat: 2.2 s, bobot 2.20 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.09it/s]
+[05:01:20] varian B dimuat: 2.1 s, bobot 2.20 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.09it/s]
+[05:01:22] varian C dimuat: 2.1 s, bobot 2.20 GB
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[05:01:29] A_only: median 0.09 s per soal
+[05:01:34] B_only: median 0.09 s per soal
+[05:01:39] C_only: median 0.08 s per soal
+[05:01:54] qvrp_sequential: median 0.26 s per soal
+[05:02:27] qvrp_concurrent: median 0.54 s per soal
+[05:02:38] self_consistency: median 0.17 s per soal
+[05:02:53] perturbation: median 0.26 s per soal
+[05:02:54] throughput_A_only: 60.86 soal per detik
+[05:02:57] throughput_qvrp_sequential: 20.64 soal per detik
+[05:03:00] throughput_self_consistency: 24.47 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60   5.521           0.092             0.092          0.095              13.091        7.013                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60   5.389           0.090             0.089          0.095              13.075        7.013                     0.0             ABC            NaN                          NaN              0.976
+coresident                      C_only 60   4.905           0.082             0.081          0.086              12.168        7.009                     0.0             ABC            NaN                          NaN              0.888
+coresident             qvrp_sequential 60  15.537           0.259             0.259          0.263              38.412        7.013                     0.0             ABC            NaN                          NaN              2.814
+coresident             qvrp_concurrent 60  32.448           0.541             0.539          0.591              60.460        7.197                     0.0             ABC            NaN                          NaN              5.877
+coresident            self_consistency 60  10.575           0.176             0.175          0.180              27.831        7.075                     0.0             ABC            NaN                          NaN              1.915
+coresident                perturbation 60  15.721           0.262             0.262          0.265              39.191        7.013                     0.0             ABC            NaN                          NaN              2.847
+coresident           throughput_A_only 60   0.986             NaN               NaN            NaN               3.346        8.625                     0.0             NaN         60.863                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   2.907             NaN               NaN            NaN              16.905       11.793                     0.0             NaN         20.639                          NaN                NaN
+coresident throughput_self_consistency 60   2.452             NaN               NaN            NaN              14.901       11.797                     0.0             NaN         24.472                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.143             0.093          0.262                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.553
+[05:03:00] cache unsloth/Llama-3.2-3B-Instruct dihapus
+
+================================================================================
+[05:03:00] phi-3.5-mini (microsoft/Phi-3.5-mini-instruct @ 2fe1924501)
+================================================================================
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 22.71it/s]Fetching 13 files: 100%|██████████| 13/13 [00:08<00:00,  1.60it/s]
+[05:03:08] unduhan selesai (0.1 mnt)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.96s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.14s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.27s/it]
+[05:03:13] varian A dimuat: 4.8 s, bobot 2.21 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.17s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.30s/it]
+[05:03:18] varian B dimuat: 4.8 s, bobot 2.21 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.95s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.24s/it]
+[05:03:23] varian C dimuat: 4.7 s, bobot 2.21 GB
+[05:03:34] A_only: median 0.16 s per soal
+[05:03:43] B_only: median 0.15 s per soal
+[05:03:51] C_only: median 0.15 s per soal
+[05:04:19] qvrp_sequential: median 0.45 s per soal
+[05:05:10] qvrp_concurrent: median 0.87 s per soal
+[05:05:29] self_consistency: median 0.32 s per soal
+[05:05:56] perturbation: median 0.46 s per soal
+[05:05:58] throughput_A_only: 33.36 soal per detik
+[05:06:03] throughput_qvrp_sequential: 11.29 soal per detik
+[05:06:08] throughput_self_consistency: 13.95 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60   9.237           0.154             0.155          0.162              21.420        7.270                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60   9.218           0.154             0.153          0.156              21.538        7.270                     0.0             ABC            NaN                          NaN              0.998
+coresident                      C_only 60   8.733           0.146             0.148          0.150              20.730        7.263                     0.0             ABC            NaN                          NaN              0.945
+coresident             qvrp_sequential 60  27.096           0.452             0.455          0.461              63.906        7.270                     0.0             ABC            NaN                          NaN              2.934
+coresident             qvrp_concurrent 60  51.286           0.855             0.866          0.926              96.106        7.630                     0.0             ABC            NaN                          NaN              5.552
+coresident            self_consistency 60  18.840           0.314             0.317          0.322              47.205        7.426                     0.0             ABC            NaN                          NaN              2.040
+coresident                perturbation 60  27.448           0.457             0.462          0.473              64.940        7.270                     0.0             ABC            NaN                          NaN              2.972
+coresident           throughput_A_only 60   1.799             NaN               NaN            NaN               6.851       12.500                     0.0             NaN         33.359                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   5.315             NaN               NaN            NaN              26.220       23.172                     0.0             NaN         11.288                          NaN                NaN
+coresident throughput_self_consistency 60   4.302             NaN               NaN            NaN              22.721       23.171                     0.0             NaN         13.946                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.244             0.156          0.456                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.584
+[05:06:08] cache microsoft/Phi-3.5-mini-instruct dihapus
+
+================================================================================
+[05:06:08] mistral-7b-v0.3 (mistralai/Mistral-7B-Instruct-v0.3 @ c170c708c4)
+================================================================================
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 17.90it/s]Fetching 13 files:  69%|██████▉   | 9/13 [00:14<00:06,  1.64s/it]Fetching 13 files:  77%|███████▋  | 10/13 [00:17<00:05,  1.77s/it]Fetching 13 files:  85%|████████▍ | 11/13 [00:26<00:04,  2.38s/it]Fetching 13 files:  92%|█████████▏| 12/13 [00:27<00:02,  2.29s/it]Fetching 13 files: 100%|██████████| 13/13 [00:32<00:00,  2.48s/it]Fetching 13 files: 100%|██████████| 13/13 [00:32<00:00,  2.48s/it]
+[05:06:40] unduhan selesai (0.5 mnt)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:04<00:08,  4.10s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:08<00:04,  4.18s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.93s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.99s/it]
+[05:06:53] varian A dimuat: 12.3 s, bobot 4.03 GB
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:03<00:07,  3.96s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:07<00:03,  3.99s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.81s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.86s/it]
+[05:07:05] varian B dimuat: 11.8 s, bobot 4.03 GB
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:03<00:07,  3.92s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:08<00:04,  4.04s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.85s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:11<00:00,  3.89s/it]
+[05:07:17] varian C dimuat: 11.9 s, bobot 4.03 GB
+[05:07:30] A_only: median 0.18 s per soal
+[05:07:41] B_only: median 0.18 s per soal
+[05:07:51] C_only: median 0.17 s per soal
+[05:08:22] qvrp_sequential: median 0.54 s per soal
+[05:09:17] qvrp_concurrent: median 0.91 s per soal
+[05:09:35] self_consistency: median 0.30 s per soal
+[05:10:05] perturbation: median 0.48 s per soal
+[05:10:07] throughput_A_only: 27.30 soal per detik
+[05:10:14] throughput_qvrp_sequential: 9.19 soal per detik
+[05:10:19] throughput_self_consistency: 10.69 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60  10.999           0.183             0.183          0.185              31.527       12.999                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60  11.030           0.184             0.182          0.195              31.636       12.999                     0.0             ABC            NaN                          NaN              1.003
+coresident                      C_only 60  10.384           0.173             0.172          0.179              30.310       12.991                     0.0             ABC            NaN                          NaN              0.944
+coresident             qvrp_sequential 60  31.001           0.517             0.538          0.551              91.613       12.999                     0.0             ABC            NaN                          NaN              2.819
+coresident             qvrp_concurrent 60  54.266           0.904             0.905          0.933             125.482       13.339                     0.0             ABC            NaN                          NaN              4.934
+coresident            self_consistency 60  18.404           0.307             0.300          0.324              64.785       13.078                     0.0             ABC            NaN                          NaN              1.673
+coresident                perturbation 60  29.808           0.497             0.478          0.552              92.388       12.999                     0.0             ABC            NaN                          NaN              2.710
+coresident           throughput_A_only 60   2.197             NaN               NaN            NaN              11.535       14.742                     0.0             NaN         27.305                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   6.528             NaN               NaN            NaN              41.486       18.251                     0.0             NaN          9.191                          NaN                NaN
+coresident throughput_self_consistency 60   5.611             NaN               NaN            NaN              37.440       18.260                     0.0             NaN         10.694                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.290             0.184          0.541                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.583
+[05:10:20] cache mistralai/Mistral-7B-Instruct-v0.3 dihapus
+
+================================================================================
+[05:10:20] qwen2.5-7b (Qwen/Qwen2.5-7B-Instruct @ a09a35458c)
+================================================================================
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:09<00:03,  1.25s/it]Fetching 11 files: 100%|██████████| 11/11 [00:15<00:00,  1.38s/it]
+[05:10:35] unduhan selesai (0.3 mnt)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.34s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.73s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.59s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.64s/it]
+[05:10:46] varian A dimuat: 10.8 s, bobot 5.44 GB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.40s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.77s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.55s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.62s/it]
+[05:10:57] varian B dimuat: 10.7 s, bobot 5.44 GB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.33s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.73s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.85s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.55s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.60s/it]
+[05:11:08] varian C dimuat: 10.6 s, bobot 5.44 GB
+[05:11:13] A_only: median 0.07 s per soal
+[05:11:18] B_only: median 0.07 s per soal
+[05:11:23] C_only: median 0.08 s per soal
+[05:11:38] qvrp_sequential: median 0.26 s per soal
+[05:12:04] qvrp_concurrent: median 0.44 s per soal
+[05:12:14] self_consistency: median 0.15 s per soal
+[05:12:30] perturbation: median 0.27 s per soal
+[05:12:31] throughput_A_only: 42.51 soal per detik
+[05:12:35] throughput_qvrp_sequential: 14.91 soal per detik
+[05:12:39] throughput_self_consistency: 16.43 soal per detik
+      mode                      method  n  wall_s  mean_latency_s  median_latency_s  p90_latency_s  energy_j_per_query  peak_mem_gb  other_processes_max_gb variants_loaded  queries_per_s                         note  latency_vs_A_only
+coresident                      A_only 60   4.733           0.079             0.075          0.095              19.680       17.207                     0.0             ABC            NaN                          NaN              1.000
+coresident                      B_only 60   4.603           0.077             0.075          0.086              20.632       17.207                     0.0             ABC            NaN                          NaN              0.973
+coresident                      C_only 60   4.898           0.082             0.081          0.085              20.333       17.198                     0.0             ABC            NaN                          NaN              1.035
+coresident             qvrp_sequential 60  15.385           0.256             0.256          0.260              63.174       17.207                     0.0             ABC            NaN                          NaN              3.251
+coresident             qvrp_concurrent 60  26.424           0.440             0.442          0.461              80.028       17.526                     0.0             ABC            NaN                          NaN              5.584
+coresident            self_consistency 60   9.251           0.154             0.151          0.163              44.296       17.258                     0.0             ABC            NaN                          NaN              1.955
+coresident                perturbation 60  16.057           0.268             0.271          0.277              65.493       17.207                     0.0             ABC            NaN                          NaN              3.393
+coresident           throughput_A_only 60   1.411             NaN               NaN            NaN               7.785       18.027                     0.0             NaN         42.513                          NaN                NaN
+coresident  throughput_qvrp_sequential 60   4.025             NaN               NaN            NaN              31.449       19.429                     0.0             NaN         14.907                          NaN                NaN
+coresident throughput_self_consistency 60   3.652             NaN               NaN            NaN              28.735       19.509                     0.0             NaN         16.431                          NaN                NaN
+coresident        cascade30_sequential 60     NaN           0.126             0.077          0.236                 NaN          NaN                     NaN             NaN            NaN dihitung dari waktu per soal              1.600
+[05:12:39] cache Qwen/Qwen2.5-7B-Instruct dihapus
+
+================================================================================
+[05:12:39] gemma-3-12b (google/gemma-3-12b-it @ 96b6f1eccf)
+================================================================================
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  50%|█████     | 8/16 [00:00<00:00, 49.97it/s]Fetching 16 files:  69%|██████▉   | 11/16 [00:13<00:06,  1.23s/it]Fetching 16 files:  75%|███████▌  | 12/16 [00:13<00:04,  1.13s/it]Fetching 16 files:  81%|████████▏ | 13/16 [00:15<00:03,  1.23s/it]Fetching 16 files:  88%|████████▊ | 14/16 [00:21<00:03,  1.53s/it]Fetching 16 files:  94%|█████████▍| 15/16 [00:21<00:01,  1.46s/it]Fetching 16 files: 100%|██████████| 16/16 [00:23<00:00,  1.46s/it]Fetching 16 files: 100%|██████████| 16/16 [00:23<00:00,  1.46s/it]
+[05:13:03] unduhan selesai (0.4 mnt)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:09,  2.29s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:05<00:09,  3.11s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.45s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.46s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.53s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.39s/it]
+[05:13:24] varian A dimuat: 17.6 s, bobot 7.62 GB
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:08,  2.25s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:05<00:08,  2.97s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.22s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.47s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.44s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.30s/it]
+[05:13:41] varian B dimuat: 17.0 s, bobot 7.62 GB
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:09,  2.27s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:05<00:09,  3.09s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.35s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.45s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.44s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.32s/it]
+[05:13:58] varian C dimuat: 17.1 s, bobot 7.62 GB
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[05:14:21] A_only: median 0.33 s per soal
+[05:14:40] B_only: median 0.32 s per soal
+[05:15:01] C_only: median 0.36 s per soal
+[05:15:59] qvrp_sequential: median 0.96 s per soal
+[05:18:01] qvrp_concurrent: median 2.03 s per soal
+/pytorch/aten/src/ATen/native/cuda/TensorCompare.cu:109: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `probability tensor contains either `inf`, `nan` or element < 0` failed.
+[05:18:02] gemma-3-12b GAGAL: AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "/workspace/qvrp_cost/cost_5090.py", line 380, in main
+    measure_model(cfg, items)
+  File "/workspace/qvrp_cost/cost_5090.py", line 292, in measure_model
+    run_method("self_consistency", m_sc, "ABC")
+  File "/workspace/qvrp_cost/cost_5090.py", line 219, in run_method
+    info = fn(i) or {}
+           ^^^^^
+  File "/workspace/qvrp_cost/cost_5090.py", line 272, in m_sc
+    n += sum(generate(models["A"], [P_ORIG[i]], SAMPLE, seed=SEED + i)[3])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/cost_5090.py", line 144, in generate
+    out = model.generate(**enc, **kw, pad_token_id=TOK.eos_token_id, return_dict_in_generate=True, output_scores=scores)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2566, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2781, in _sample
+    while self._has_unfinished_sequences(this_peer_finished, synced_gpus, device=input_ids.device):
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2599, in _has_unfinished_sequences
+    elif this_peer_finished:
+         ^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/qvrp_cost/cost_5090.py", line 394, in <module>
+    main()
+  File "/workspace/qvrp_cost/cost_5090.py", line 383, in main
+    gc.collect(); torch.cuda.empty_cache()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/qvrp_cost/.venv/lib/python3.12/site-packages/torch/cuda/memory.py", line 224, in empty_cache
+    torch._C._cuda_emptyCache()
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

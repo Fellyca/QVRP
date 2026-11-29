@@ -1,0 +1,49 @@
+flowchart LR
+  subgraph DEP["<b>DEPLOYMENT</b> (no FP16 copy, no training)"]
+    IN[("<b>Query <i>x</i></b>")]
+    A["<b>Deployed model A</b><br/>NF4 + double quant."]
+    B["<b>Probe B</b><br/>FP4 + double quant."]
+    C["<b>Probe C</b><br/>NF4, no double quant."]
+    CF["Deployed confidence<br/>c<sub>A</sub>"]
+    RPS["QVRP-Prob R<sub>P</sub><br/>QVRP-Soft R<sub>S</sub>"]
+    RD["<b>QVRP-Discrete</b><br/>R<sub>D</sub>"]
+    RH["<b>QVRP-Hybrid</b><br/>R<sub>H</sub>, rank average<br/>of R<sub>D</sub> and c<sub>A</sub>"]
+    SV["<b>Serve ŷ<sub>A</sub></b><br/>if R<sub>H</sub> &lt; τ"]
+    ES["<b>Escalate</b><br/>if R<sub>H</sub> ≥ τ"]
+  end
+  subgraph OFF["<b>OFFLINE EVALUATION</b>"]
+    F["<b>FP16 model F</b><br/>same model weights, same <i>x</i>"]
+    Z["<b>Divergence label</b><br/>z(x) = 1[ŷ<sub>A</sub> ≠ ŷ<sub>F</sub>]"]
+    EV["<b>Evaluation</b><br/>AUROC, AUPRC,<br/>risk-coverage"]
+  end
+  IN --> A & B & C
+  A --> CF
+  A & B & C --> RD
+  A & B & C -.-> RPS
+  RD --> RH
+  CF --> RH
+  RH --> SV
+  RH --> ES
+  F -.-> Z
+  Z -.-> EV
+  RH -.-> EV
+  classDef dep fill:#2a78d6,stroke:#1d5fae,color:#ffffff
+  classDef probe fill:#ffffff,stroke:#7a8699,color:#0b0b0b
+  classDef score fill:#fdeee6,stroke:#eb6834,color:#0b0b0b
+  classDef main fill:#fbd9c4,stroke:#eb6834,stroke-width:2px,color:#0b0b0b
+  classDef hyb fill:#e6f6ef,stroke:#1baf7a,stroke-width:3px,color:#0b0b0b
+  classDef serve fill:#e6f6ef,stroke:#1baf7a,color:#0b0b0b
+  classDef esc fill:#fde8e8,stroke:#d9534f,color:#0b0b0b
+  classDef off fill:#ffffff,stroke:#b5733a,color:#0b0b0b
+  classDef inp fill:#eaf2fc,stroke:#2a78d6,color:#0b0b0b
+  class IN inp
+  class A dep
+  class B,C probe
+  class RPS,CF score
+  class RD main
+  class RH hyb
+  class SV serve
+  class ES esc
+  class F,Z,EV off
+  style DEP fill:#f2f6fb,stroke:#9fb6d3
+  style OFF fill:#fbf4ee,stroke:#c98a55,stroke-dasharray: 6 4

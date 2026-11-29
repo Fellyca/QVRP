@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for Quantized Large Language Models (code and results)"
+type: software
+license: MIT
+repository-code: "https://github.com/Fellyca/QVRP"
+authors:
+  - family-names: Effendi
+    given-names: Fellyca
+    affiliation: "Department of Informatics, Institut Teknologi Sepuluh Nopember"
+  - family-names: Sunaryono
+    given-names: Dwi
+    affiliation: "Department of Informatics, Institut Teknologi Sepuluh Nopember"
+    email: dwi@its.ac.id
+  - family-names: Amaliah
+    given-names: Bilqis
+    affiliation: "Department of Informatics, Institut Teknologi Sepuluh Nopember"

@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,4.830359935760498,2.206341312,2.643333632,phi-3.5-mini,coresident
+B,4.800527811050415,2.206341312,4.756361216,phi-3.5-mini,coresident
+C,4.680829048156738,2.206341312,8.078866432,phi-3.5-mini,coresident

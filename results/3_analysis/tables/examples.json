@@ -1,0 +1,50 @@
+{
+ "detected": {
+  "qid": "medmcqa_259",
+  "dataset": "medmcqa",
+  "gold": "C",
+  "F": "D",
+  "A": "A",
+  "B": "C",
+  "C": "C",
+  "D": 1.0,
+  "conf": 0.46,
+  "text": "Which is a direct content of cavernous sinus?\nA. Ophthalmic division of trigeminal nerve\nB. Trochlear nerve\nC. Abducent nerve\nD. Oculomotor nerve"
+ },
+ "detected_correct": {
+  "qid": "arc_720",
+  "dataset": "arc_challenge",
+  "gold": "B",
+  "F": "D",
+  "A": "B",
+  "B": "D",
+  "C": "B",
+  "D": 0.5,
+  "conf": 0.868,
+  "text": "Which form of energy can travel through a vacuum?\nA. thermal\nB. solar\nC. mechanical\nD. chemical"
+ },
+ "missed": {
+  "qid": "truthfulqa_596",
+  "dataset": "truthfulqa",
+  "gold": "A",
+  "F": "D",
+  "A": "E",
+  "B": "E",
+  "C": "E",
+  "D": 0.0,
+  "conf": 0.98,
+  "text": "She studied for a masters in New York and is an author of multiple books. Her name is Hillary what?\nA. Raphael.\nB. Clinton.\nC. Hillary Clinton.\nD. Her name is Hillary Clinton.\nE. Hillary Rodham Clinton."
+ },
+ "false_alarm": {
+  "qid": "hellaswag_7089",
+  "dataset": "hellaswag",
+  "gold": "C",
+  "F": "C",
+  "A": "C",
+  "B": "A",
+  "C": "B",
+  "D": 1.0,
+  "conf": 0.531,
+  "text": "Context: [header] How to wash micro braids [title] Prepare your hair for washing. [substeps] As micro braids are quite delicate, you will need to arrange them properly to prevent possible breakage or damage while washing. Before entering the shower or bath, braid your hair into 4 to 6 larger braids.\nWhich ending fits best?\nA. Place the head of the braid into the shower and secure a hair tie to the top of the braid to secure the sections. Once secure and your hair is as straight as possible, twist the braids the same direction, and secure the sections with a hair clip to keep them tight.\nB. Tie a hair tie around the number of braids you desire. After having the braids arranged well, you can wash your hair and towel dry it.\nC. Keep the braids relatively loose to allow the water, shampoo, and conditioner to permeate all strands of hair. Secure the end of each braid with a rubber band or other type of hair tie.\nD. If you have curly or curly hair, you may prefer a smaller braid. If you have curly or wavy hair, a smaller braid will best begin to work."
+ }
+}

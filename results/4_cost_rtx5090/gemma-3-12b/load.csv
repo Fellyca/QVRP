@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,18.724448442459106,7.620493538,12.18732544,gemma-3-12b,coresident
+B,17.453514337539673,7.620493538,15.819275776,gemma-3-12b,coresident
+C,17.573315382003784,7.620493538,24.142065152,gemma-3-12b,coresident

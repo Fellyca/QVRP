@@ -1,0 +1,49 @@
+{
+ "repos": [
+  {
+   "repoId": "Qwen/Qwen2.5-1.5B-Instruct",
+   "repoType": "model",
+   "commitHash": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  {
+   "repoId": "Qwen/Qwen2.5-3B-Instruct",
+   "repoType": "model",
+   "commitHash": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  {
+   "repoId": "unsloth/Llama-3.2-3B-Instruct",
+   "repoType": "model",
+   "commitHash": "006f5dcd1393c3add266de40994ba96225e9689d"
+  },
+  {
+   "repoId": "microsoft/Phi-3.5-mini-instruct",
+   "repoType": "model",
+   "commitHash": "2fe192450127e6a83f7441aef6e3ca586c338b77"
+  },
+  {
+   "repoId": "mistralai/Mistral-7B-Instruct-v0.3",
+   "repoType": "model",
+   "commitHash": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  },
+  {
+   "repoId": "Qwen/Qwen2.5-7B-Instruct",
+   "repoType": "model",
+   "commitHash": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  {
+   "repoId": "google/gemma-3-12b-it",
+   "repoType": "model",
+   "commitHash": "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+  },
+  {
+   "repoId": "microsoft/Phi-3-medium-4k-instruct",
+   "repoType": "model",
+   "commitHash": "48d87cd5e0523b430d77e93becd3655cd6897230"
+  },
+  {
+   "repoId": "Qwen/Qwen2.5-14B-Instruct",
+   "repoType": "model",
+   "commitHash": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"
+  }
+ ]
+}

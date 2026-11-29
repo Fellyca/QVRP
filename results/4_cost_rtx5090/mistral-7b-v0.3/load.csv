@@ -1,0 +1,4 @@
+variant,load_s,footprint_gb,peak_after_load_gb,model,mode
+A,12.346665859222412,4.027064576,6.034560512,mistral-7b-v0.3,coresident
+B,11.838599681854248,4.027064576,9.19396608,mistral-7b-v0.3,coresident
+C,11.914692640304565,4.027064576,13.010592768,mistral-7b-v0.3,coresident

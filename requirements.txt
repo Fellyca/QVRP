@@ -1,0 +1,9 @@
+# Analysis (code/3_analysis), CPU only.
+numpy>=2.0
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+
+# GPU notebooks (code/1_generation and code/2_controls) install the latest versions on Kaggle
+# (pip install -U), so these are not pinned here: torch, transformers, accelerate, bitsandbytes.

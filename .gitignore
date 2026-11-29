@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Cost measurement environment (code/4_cost_rtx5090)
+code/4_cost_rtx5090/.venv/
+code/4_cost_rtx5090/.hf_token
+code/4_cost_rtx5090/.cache/
+code/4_cost_rtx5090/out_direct/
+code/4_cost_rtx5090/logs/
+code/4_cost_rtx5090/questions.json
+
+# Raw outputs and caches
+*.zip
+*.pkl
+*.safetensors
+*.log
+!results/4_cost_rtx5090/logs/*.log
+.cache/
+
+# Operating system and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

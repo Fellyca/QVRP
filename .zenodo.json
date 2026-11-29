@@ -1,0 +1,15 @@
+{
+  "title": "QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for Quantized Large Language Models (code and results)",
+  "upload_type": "software",
+  "description": "Code, per-question results, and analysis scripts for the paper \"QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for Quantized Large Language Models\". The archive covers nine instruction-tuned models and six multiple-choice benchmarks (8057 evaluated model-question pairs), the notebooks that produced every answer, the script that reproduces every table, number, and figure of the paper on a CPU, and the cost measurement on one RTX 5090.",
+  "creators": [
+    {"name": "Effendi, Fellyca", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"},
+    {"name": "Sunaryono, Dwi", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"},
+    {"name": "Amaliah, Bilqis", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["large language models", "quantization", "uncertainty quantification", "risk score", "bitsandbytes", "NF4"],
+  "notes": "Funded by the Department of Informatics, Institut Teknologi Sepuluh Nopember."
+}
