@@ -20,6 +20,10 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# huruf serif seperti Times agar sama dengan teks paper IEEE
+plt.rcParams.update({"font.family": "serif",
+                     "font.serif": ["TeX Gyre Termes", "Times New Roman", "Liberation Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "stix"})
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, wilcoxon
@@ -460,7 +464,7 @@ ax.set_ylim(0, None)
 ax.grid(alpha=0.25, lw=0.5)
 ax.legend(frameon=False, fontsize=7)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig_risk_coverage.png"))
+fig.savefig(os.path.join(FIG, "fig_risk_coverage.png"), bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)
 
 # ============================================================================== 12. cascade dua tahap
@@ -515,7 +519,7 @@ NUM["datasets"] = dict(H_best=int(sum(1 for _, r in DS.iterrows() if r.H >= max(
 HM = P.pivot_table(index="model", columns="dataset", values="y", aggfunc="mean").reindex(MODELS)[list(DATASETS)] * 100
 HM["All"] = P.groupby("model").y.mean().reindex(MODELS) * 100
 fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
-im = ax.imshow(HM.values, cmap="Blues", vmin=0, vmax=max(30, HM.values.max()))
+im = ax.imshow(HM.values, cmap="Blues", vmin=0, vmax=max(30, HM.values.max()), aspect="auto")
 ax.set_xticks(range(HM.shape[1]), [DATASETS.get(c, c).replace(" (MC1)", "") for c in HM.columns], rotation=35, ha="right", fontsize=7)
 ax.set_yticks(range(HM.shape[0]), [NICE[m] for m in MODELS], fontsize=7)
 for i in range(HM.shape[0]):
@@ -526,7 +530,7 @@ ax.axvline(HM.shape[1] - 1.5, color="white", lw=2)
 cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
 cb.ax.tick_params(labelsize=6)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig_divergence_heatmap.png"))
+fig.savefig(os.path.join(FIG, "fig_divergence_heatmap.png"), bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)
 
 # ============================================================================== 14. noise eksekusi dan label
@@ -564,12 +568,12 @@ for ax, (a, b, title) in zip(axes, PAIRS):
     ax.axvline(0, color="#444444", lw=0.7)
     ax.set_title(title, fontsize=7)
     ax.tick_params(labelsize=6)
+    ax.set_xlabel("AUROC difference", fontsize=6.5)
     ax.grid(axis="x", alpha=0.25, lw=0.5)
 axes[0].set_yticks(range(len(MODELS)), [NICE[m] for m in MODELS])
 axes[0].invert_yaxis()
-fig.supxlabel("AUROC difference", fontsize=7)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig_forest.png"))
+fig.savefig(os.path.join(FIG, "fig_forest.png"), bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)
 
 # ============================================================================== 16. contoh kasus Qwen2.5-7B
