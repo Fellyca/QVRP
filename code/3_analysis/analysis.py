@@ -20,6 +20,7 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 # huruf serif seperti Times agar sama dengan teks paper IEEE
 plt.rcParams.update({"font.family": "serif",
                      "font.serif": ["TeX Gyre Termes", "Times New Roman", "Liberation Serif", "DejaVu Serif"],
@@ -452,17 +453,18 @@ rows = [row([n, f"{SPm.at[s, 'aurc']:.4f}", f"{SPm.at[s, 'div80']:.2f}", f"{SPm.
              f3(SPm.at[s, "err_auroc"]), f"{SPm.at[s, 'acc80']:.2f}"]) for n, s in SELT]
 save("tab_selective", SPm, rows)
 # kurva risk-coverage rata-rata
-fig, ax = plt.subplots(figsize=(4.6, 3.3), dpi=200)
+fig, ax = plt.subplots(figsize=(3.5, 2.7), dpi=300)
 STY = {"H": ("QVRP-Hybrid", "#1f4e9c", "-"), "Conf": ("Confidence", "#c4501b", "-"), "H_SC": ("SC + confidence", "#5b8f3a", "--"),
        "H_Pert": ("Perturbation + confidence", "#7a5aa6", "--"), "Random": ("Random", "#8a8a8a", ":")}
 for s, (lab, col, ls) in STY.items():
     ax.plot(100 * grid, 100 * np.mean(curves[s], axis=0), ls, color=col, lw=1.6, label=lab)
-ax.set_xlabel("Coverage (%)")
-ax.set_ylabel("Divergence among served answers (%)")
+ax.set_xlabel("Coverage (%)", fontsize=8.5)
+ax.set_ylabel("Divergence among served answers (%)", fontsize=8.5)
+ax.tick_params(labelsize=8)
 ax.set_xlim(10, 100)
 ax.set_ylim(0, None)
 ax.grid(alpha=0.25, lw=0.5)
-ax.legend(frameon=False, fontsize=7)
+ax.legend(frameon=False, fontsize=7.5)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig_risk_coverage.png"), bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)
@@ -518,17 +520,17 @@ NUM["datasets"] = dict(H_best=int(sum(1 for _, r in DS.iterrows() if r.H >= max(
 # heatmap divergensi
 HM = P.pivot_table(index="model", columns="dataset", values="y", aggfunc="mean").reindex(MODELS)[list(DATASETS)] * 100
 HM["All"] = P.groupby("model").y.mean().reindex(MODELS) * 100
-fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
+fig, ax = plt.subplots(figsize=(3.5, 3.0), dpi=300)
 im = ax.imshow(HM.values, cmap="Blues", vmin=0, vmax=max(30, HM.values.max()), aspect="auto")
-ax.set_xticks(range(HM.shape[1]), [DATASETS.get(c, c).replace(" (MC1)", "") for c in HM.columns], rotation=35, ha="right", fontsize=7)
-ax.set_yticks(range(HM.shape[0]), [NICE[m] for m in MODELS], fontsize=7)
+ax.set_xticks(range(HM.shape[1]), [DATASETS.get(c, c).replace(" (MC1)", "") for c in HM.columns], rotation=35, ha="right", fontsize=8)
+ax.set_yticks(range(HM.shape[0]), [NICE[m] for m in MODELS], fontsize=8)
 for i in range(HM.shape[0]):
     for j in range(HM.shape[1]):
         v = HM.values[i, j]
-        ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=6.5, color="white" if v > 0.6 * im.get_clim()[1] else "#1a1a1a")
+        ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=7.5, color="white" if v > 0.6 * im.get_clim()[1] else "#1a1a1a")
 ax.axvline(HM.shape[1] - 1.5, color="white", lw=2)
 cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
-cb.ax.tick_params(labelsize=6)
+cb.ax.tick_params(labelsize=7.5)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig_divergence_heatmap.png"), bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)
@@ -554,7 +556,7 @@ NUM["noise"] = dict(F_flip_mean=round(NZ.F_flip.mean(), 2), F_flip_max=round(NZ.
                     p_stable=round(float(wilcoxon(NZ.H_st, NZ.C_st).pvalue), 4))
 
 # ============================================================================== 15. forest plot per model
-fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.9), dpi=200, sharey=True)
+fig, axes = plt.subplots(1, 4, figsize=(7.2, 3.3), dpi=300, sharey=True)
 PAIRS = [("H", "Conf", "Hybrid vs. confidence"), ("H", "H_SC", "Hybrid vs. SC + conf."),
          ("D", "SC", "Discrete vs. self-consistency"), ("D", "Pert", "Discrete vs. perturbation")]
 for ax, (a, b, title) in zip(axes, PAIRS):
@@ -563,12 +565,18 @@ for ax, (a, b, title) in zip(axes, PAIRS):
         lo, hi = np.percentile(dd, [2.5, 97.5])
         est = A.at[NICE[m], a] - A.at[NICE[m], b]
         col = "#1f4e9c" if lo > 0 else ("#c4501b" if hi < 0 else "#8a8a8a")
-        ax.plot([lo, hi], [i, i], color=col, lw=1.4)
-        ax.plot(est, i, "o", color=col, ms=3)
+        ax.plot([lo, hi], [i, i], color=col, lw=1.6)
+        ax.plot(est, i, "o", color=col, ms=3.5)
     ax.axvline(0, color="#444444", lw=0.7)
-    ax.set_title(title, fontsize=7)
-    ax.tick_params(labelsize=6)
-    ax.set_xlabel("AUROC difference", fontsize=6.5)
+    ax.set_title(title, fontsize=9)
+    ax.tick_params(labelsize=8)
+    ax.set_xlabel("AUROC difference", fontsize=8.5)
+    # tiga tanda sumbu x di setiap panel: 0, tengah, dan batas atas dengan langkah yang rapi
+    lo_all, hi_all = ax.get_xlim()
+    step = next(v for v in [0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25, 0.5] if 2 * v >= hi_all * 0.8)
+    ax.set_xticks([0, step, 2 * step])
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%.2f"))
+    ax.set_xlim(min(lo_all, -0.1 * step), max(hi_all, 2.1 * step))
     ax.grid(axis="x", alpha=0.25, lw=0.5)
 axes[0].set_yticks(range(len(MODELS)), [NICE[m] for m in MODELS])
 axes[0].invert_yaxis()
