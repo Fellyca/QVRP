@@ -4,6 +4,7 @@ title: "QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for 
 type: software
 license: MIT
 repository-code: "https://github.com/Fellyca/QVRP"
+doi: "10.5281/zenodo.24582767"
 authors:
   - family-names: Effendi
     given-names: Fellyca

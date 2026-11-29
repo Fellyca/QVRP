@@ -1,5 +1,7 @@
 # QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for Quantized Large Language Models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24582767.svg)](https://doi.org/10.5281/zenodo.24582767)
+
 Code, per-question results, and analysis scripts for the paper by Fellyca Effendi, Dwi Sunaryono, and Bilqis Amaliah, Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia.
 
 A 4-bit model can answer differently from its 16-bit version, and without a 16-bit copy at serving time an operator cannot tell which answers changed. The Quant-Variant Risk Probe (QVRP) estimates this risk per query by comparing the deployed model (NF4 with double quantization) with two probes built from the same weights: FP4 with double quantization and NF4 without double quantization. QVRP needs no training, no labels, and no 16-bit weights at inference. Disagreement is measured on final answers (QVRP-Discrete), on the probability of the deployed answer (QVRP-Prob), and on the answer-letter distribution (QVRP-Soft). QVRP-Hybrid combines QVRP-Discrete with deployed confidence through a label-free rank average.
@@ -102,4 +104,4 @@ Notebook 2a ran with batches of eight for self-consistency and with memory relea
 
 ## License and citation
 
-The code is released under the MIT License (see `LICENSE`). Citation metadata is in `CITATION.cff`.
+The code is released under the MIT License (see `LICENSE`). The repository is archived on Zenodo under DOI [10.5281/zenodo.24582767](https://doi.org/10.5281/zenodo.24582767), which always resolves to the latest version. Citation metadata is in `CITATION.cff`.
