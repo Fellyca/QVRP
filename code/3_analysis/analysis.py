@@ -306,20 +306,31 @@ NUM["agreement_zero_min_max"] = [round(min(rec[m][0] for m in MODELS), 1), round
 rows, rec = [], {}
 for m in MODELS:
     g, y, sc = FR[m]
-    rec[NICE[m]] = dict(rB=100 * g.dB.mean(), rC=100 * g.dC.mean(), aB=fast_auc(y, sc["dB"]), aC=fast_auc(y, sc["dC"]), aD=fast_auc(y, sc["D"]))
+    # kontrol noise: jawaban A yang dijalankan ulang menggantikan probe C
+    noise = (np.asarray(sc["dB"], float) + g.A_rerun_flip.values.astype(float)) / 2
+    rec[NICE[m]] = dict(rB=100 * g.dB.mean(), rC=100 * g.dC.mean(), aB=fast_auc(y, sc["dB"]), aC=fast_auc(y, sc["dC"]),
+                        aN=fast_auc(y, noise), aD=fast_auc(y, sc["D"]))
 AB = pd.DataFrame(rec).T
 AB.loc["Mean"] = AB.mean()
 for idx in AB.index:
     if idx == "Mean":
         rows.append("\\midrule")
     r = AB.loc[idx]
-    rows.append(row([idx, f"{r.rB:.1f}", f"{r.rC:.1f}", f3(r.aB), f3(r.aC), "\\textbf{" + f3(r.aD) + "}" if r.aD >= max(r.aB, r.aC) else f3(r.aD)]))
+    rows.append(row([idx, f"{r.rB:.1f}", f"{r.rC:.1f}", f3(r.aB), f3(r.aC), f3(r.aN), "\\textbf{" + f3(r.aD) + "}" if r.aD >= max(r.aB, r.aC, r.aN) else f3(r.aD)]))
 save("tab_ablation", AB, rows)
 NUM["ablation"] = dict(rB=round(AB.at["Mean", "rB"], 1), rC=round(AB.at["Mean", "rC"], 1), aB=round(AB.at["Mean", "aB"], 3),
                        aC=round(AB.at["Mean", "aC"], 3), aD=round(AB.at["Mean", "aD"], 3),
                        both_best=int((AB.iloc[:-1].aD >= AB.iloc[:-1][["aB", "aC"]].max(axis=1)).sum()),
                        C_better=[k for k in AB.index[:-1] if AB.at[k, "aC"] > AB.at[k, "aB"]],
-                       parse_fail_B=round(100 * P.pred_B.isna().mean(), 2), parse_fail_C=round(100 * P.pred_C.isna().mean(), 2))
+                       parse_fail_B=round(100 * P.pred_B.isna().mean(), 2), parse_fail_C=round(100 * P.pred_C.isna().mean(), 2),
+                       aN=round(AB.at["Mean", "aN"], 3),
+                       both_gt_B=int((AB.iloc[:-1].aD > AB.iloc[:-1].aB).sum()),
+                       p_both_vs_B=float(wilcoxon(AB.iloc[:-1].aD, AB.iloc[:-1].aB).pvalue),
+                       both_gt_noise=int((AB.iloc[:-1].aD > AB.iloc[:-1].aN).sum()),
+                       p_both_vs_noise=float(wilcoxon(AB.iloc[:-1].aD, AB.iloc[:-1].aN).pvalue),
+                       C_gt_rerun=int((AB.iloc[:-1].aC > np.array([fast_auc(FR[m][1], FR[m][0].A_rerun_flip.values.astype(float)) for m in MODELS])).sum()),
+                       A_rerun_rate=round(100 * P.A_rerun_flip.mean(), 2),
+                       zC=round(100 * P[P.dC == 1].y.mean(), 1), zR=round(100 * P[P.A_rerun_flip == 1].y.mean(), 1))
 
 # ============================================================================== 9. aturan kombinasi QVRP-Hybrid
 rules, rows = {}, []

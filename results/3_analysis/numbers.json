@@ -583,7 +583,16 @@
   "both_best": 9,
   "C_better": [],
   "parse_fail_B": 0.01,
-  "parse_fail_C": 0.0
+  "parse_fail_C": 0.0,
+  "aN": 0.763,
+  "both_gt_B": 9,
+  "p_both_vs_B": 0.00390625,
+  "both_gt_noise": 9,
+  "p_both_vs_noise": 0.00390625,
+  "C_gt_rerun": 9,
+  "A_rerun_rate": 0.89,
+  "zC": 61.1,
+  "zR": 59.7
  },
  "sens": {
   "min": 0.878,
