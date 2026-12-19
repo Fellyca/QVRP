@@ -59,9 +59,10 @@ Every table, number, and figure of the paper can be recomputed from `results/` w
 pip install -r requirements.txt
 cd code/3_analysis
 python analysis.py        # about 2 minutes
+python rank_and_divergence_types.py   # under 1 minute, after analysis.py
 ```
 
-The script writes `results/3_analysis/per_question.csv`, the tables in `tables/` (CSV and LaTeX rows in the format used in the paper), the numbers quoted in the text in `numbers.json`, and the figures in `figures/`. Figure 1 is drawn from `code/3_analysis/diagrams/framework.mmd`.
+The script writes `results/3_analysis/per_question.csv`, the tables in `tables/` (CSV and LaTeX rows in the format used in the paper), the numbers quoted in the text in `numbers.json`, and the figures in `figures/`. The second script adds the out-of-sample rank estimation and the divergence types, with their numbers in `numbers_rank_types.json`. Figure 1 is drawn by `code/3_analysis/diagrams/framework.py` (`python framework.py`), which writes `figures/fig_framework.png`.
 
 | Paper | File in `results/3_analysis/` |
 |---|---|
@@ -78,7 +79,9 @@ The script writes `results/3_analysis/per_question.csv`, the tables in `tables/`
 | Table 14, results per dataset | `tables/tab_datasets` |
 | Table 16, missing letter masses | `tables/tab_missing` |
 | Table 17, two-stage cascade | `tables/tab_cascade` |
-| Table 18, execution noise | `tables/tab_noise` |
+| Table 18, out-of-sample rank estimation | `tables/tab_rankest` |
+| Table 19, divergence types | `tables/tab_divtypes` |
+| Table 20, execution noise | `tables/tab_noise` |
 | Table 4, representative cases | `tables/examples.json` |
 | Figures 2, 3, and 4 | `figures/fig_divergence_heatmap.png`, `figures/fig_forest.png`, `figures/fig_risk_coverage.png` |
 

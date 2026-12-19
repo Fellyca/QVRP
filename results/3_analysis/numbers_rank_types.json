@@ -1,0 +1,69 @@
+{
+ "rankest": [
+  {
+   "setting": "Evaluation queries",
+   "auroc": 0.8911085348558208,
+   "delta": 0.024099704176572763,
+   "wins": 9,
+   "p": 0.00390625,
+   "max_change": 0.0
+  },
+  {
+   "setting": "Two-fold cross-fitting",
+   "auroc": 0.8908105502983388,
+   "delta": 0.023801719619090635,
+   "wins": 9,
+   "p": 0.00390625,
+   "max_change": 0.0006241447774407716
+  },
+  {
+   "setting": "Leave one dataset out",
+   "auroc": 0.889807298736937,
+   "delta": 0.022798468057688776,
+   "wins": 9,
+   "p": 0.00390625,
+   "max_change": 0.0054337799253240116
+  },
+  {
+   "setting": "100 random queries",
+   "auroc": 0.8909765341286077,
+   "delta": 0.02403127036347124,
+   "wins": 9,
+   "p": 0.00390625,
+   "max_change": 0.00045899708993568655
+  },
+  {
+   "setting": "50 random queries",
+   "auroc": 0.8906708898605644,
+   "delta": 0.02364082830729502,
+   "wins": 9,
+   "p": 0.00390625,
+   "max_change": 0.000977254531691396
+  }
+ ],
+ "frozen_threshold": {
+  "esc_rate_H_min": 20.1,
+  "esc_rate_H_max": 21.3,
+  "div_served_H": 4.71,
+  "div_served_C": 5.48,
+  "models_H_lower": 7,
+  "p": 0.0273
+ },
+ "divtypes": {
+  "counts": {
+   "div": 988,
+   "harm": 395,
+   "corr": 280,
+   "other": 313
+  },
+  "shares": {
+   "harm": 40.0,
+   "corr": 28.3,
+   "other": 31.7
+  },
+  "harm_auroc_H_vs_Conf": {
+   "models": 7,
+   "p": 0.0195
+  }
+ }
+}
