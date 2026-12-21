@@ -3,13 +3,37 @@
   "upload_type": "software",
   "description": "Code, per-question results, and analysis scripts for the paper \"QVRP: Cross-Quantization Disagreement as a Training-Free Risk Score for Quantized Large Language Models\". The archive covers nine instruction-tuned models and six multiple-choice benchmarks (8057 evaluated model-question pairs), the notebooks that produced every answer, the script that reproduces every table, number, and figure of the paper on a CPU, and the cost measurement on one RTX 5090.",
   "creators": [
-    {"name": "Effendi, Fellyca", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"},
-    {"name": "Sunaryono, Dwi", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"},
-    {"name": "Amaliah, Bilqis", "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember"}
+    {
+      "name": "Effendi, Fellyca",
+      "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember",
+      "orcid": "0009-0001-6890-9080"
+    },
+    {
+      "name": "Sunaryono, Dwi",
+      "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember",
+      "orcid": "0000-0001-9925-9263"
+    },
+    {
+      "name": "Amaliah, Bilqis",
+      "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember",
+      "orcid": "0000-0003-3154-8653"
+    },
+    {
+      "name": "Firgiawan, Wawan",
+      "affiliation": "Department of Informatics, Institut Teknologi Sepuluh Nopember",
+      "orcid": "0000-0001-6888-2925"
+    }
   ],
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["large language models", "quantization", "uncertainty quantification", "risk score", "bitsandbytes", "NF4"],
+  "keywords": [
+    "large language models",
+    "quantization",
+    "uncertainty quantification",
+    "risk score",
+    "bitsandbytes",
+    "NF4"
+  ],
   "notes": "Funded by the Department of Informatics, Institut Teknologi Sepuluh Nopember."
 }

@@ -103,7 +103,7 @@ def main(out=OUT):
         T.append(t)
         rows.append(f"{lab} & {t['auroc']:.3f} & {t['delta']:+.3f} & {t['wins']}/9 & {t['max_change']:.3f} \\\\")
     pd.DataFrame(T).to_csv(os.path.join(tab_dir, "tab_rankest.csv"), index=False)
-    open(os.path.join(tab_dir, "tab_rankest.tex"), "w").write("\n".join(rows) + "\n")
+    open(os.path.join(tab_dir, "tab_rankest.tex"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
     E.to_csv(os.path.join(tab_dir, "rankest_per_model.csv"))
     NUM["rankest"] = T
     NUM["frozen_threshold"] = dict(esc_rate_H_min=round(100 * E.esc_rate_H.min(), 1), esc_rate_H_max=round(100 * E.esc_rate_H.max(), 1),
@@ -135,13 +135,13 @@ def main(out=OUT):
         x = D[lab]
         rows.append(f"{lab} & {x['auc_harm']:.3f} & {x['auc_corr']:.3f} & {x['esc_harm']:.1f} & {x['esc_corr']:.1f} & {x['esc_other']:.1f} \\\\")
     pd.DataFrame(D).T.to_csv(os.path.join(tab_dir, "tab_divtypes.csv"))
-    open(os.path.join(tab_dir, "tab_divtypes.tex"), "w").write("\n".join(rows) + "\n")
+    open(os.path.join(tab_dir, "tab_divtypes.tex"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
     tot = V[["div", "harm", "corr", "other"]].sum()
     NUM["divtypes"] = dict(counts={k: int(v) for k, v in tot.items()},
                            shares={k: round(100 * tot[k] / tot["div"], 1) for k in ("harm", "corr", "other")},
                            harm_auroc_H_vs_Conf=dict(models=int((V.auc_harm_H > V.auc_harm_Conf).sum()),
                                                      p=round(float(wilcoxon(V.auc_harm_H, V.auc_harm_Conf).pvalue), 4)))
-    json.dump(NUM, open(os.path.join(out, "numbers_rank_types.json"), "w"), indent=1)
+    json.dump(NUM, open(os.path.join(out, "numbers_rank_types.json"), "w", encoding="utf-8"), indent=1)
     return NUM
 
 

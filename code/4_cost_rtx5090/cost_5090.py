@@ -343,8 +343,8 @@ def measure_model(cfg, items, n_warm=3):
     S.to_csv(os.path.join(d, "cost_summary.csv"), index=False)
     pi.to_csv(os.path.join(d, "cost_per_item.csv"), index=False)
     pd.DataFrame(loads).assign(model=key, mode=mode).to_csv(os.path.join(d, "load.csv"), index=False)
-    json.dump(env, open(os.path.join(d, "env.json"), "w"), indent=1)
-    open(os.path.join(d, "DONE"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
+    json.dump(env, open(os.path.join(d, "env.json"), "w", encoding="utf-8"), indent=1)
+    open(os.path.join(d, "DONE"), "w", encoding="utf-8").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     pd.set_option("display.width", 250)
     print(S.drop(columns=["model"]).round(3).to_string(index=False), flush=True)
 
@@ -365,10 +365,10 @@ def main():
     ap.add_argument("--keep-cache", action="store_true", help="bobot model tidak dihapus setelah diukur")
     args = ap.parse_args()
     assert os.environ.get("HF_HOME", "").startswith(HERE), "Jalankan lewat run_cost.sh (atau source env.sh) supaya cache tetap di folder qvrp"
-    cfgs = json.load(open(os.path.join(HERE, "models.json")))
+    cfgs = json.load(open(os.path.join(HERE, "models.json"), encoding="utf-8"))
     if args.models:
         cfgs = [c for c in cfgs if c["key"] in args.models]
-    questions = json.load(open(os.path.join(HERE, "questions.json")))
+    questions = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))
     by_ds = {}
     for q in questions:
         by_ds.setdefault(q["dataset"], []).append(q)
@@ -378,7 +378,7 @@ def main():
     print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used,memory.total,utilization.gpu", "--format=csv"],
                          capture_output=True, text=True).stdout, flush=True)
     os.makedirs(OUT, exist_ok=True)
-    json.dump([q["qid"] for q in items], open(os.path.join(OUT, "items.json"), "w"))
+    json.dump([q["qid"] for q in items], open(os.path.join(OUT, "items.json"), "w", encoding="utf-8"))
     for cfg in cfgs:
         if os.path.exists(os.path.join(OUT, cfg["key"], "DONE")):
             print(f"[{now()}] {cfg['key']} sudah selesai, dilewati", flush=True)
@@ -390,7 +390,7 @@ def main():
             gc.collect(); torch.cuda.empty_cache()
         if not args.keep_cache:
             drop_cache(cfg["repo"])
-    parts = [pd.read_csv(os.path.join(OUT, c["key"], "cost_summary.csv")) for c in json.load(open(os.path.join(HERE, "models.json")))
+    parts = [pd.read_csv(os.path.join(OUT, c["key"], "cost_summary.csv")) for c in json.load(open(os.path.join(HERE, "models.json"), encoding="utf-8"))
              if os.path.exists(os.path.join(OUT, c["key"], "cost_summary.csv"))]
     if parts:
         pd.concat(parts).to_csv(os.path.join(OUT, "cost_all.csv"), index=False)

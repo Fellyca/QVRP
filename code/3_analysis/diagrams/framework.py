@@ -1,17 +1,41 @@
-"""Gambar 1 paper QVRP: alur QVRP, pembagian data, dan evaluasi offline.
+"""Figure 1 of the QVRP paper: QVRP pipeline, data protocol, and offline evaluation.
 
-Jalankan: python framework.py   (menulis results/3_analysis/figures/fig_framework.png)
+Run: python framework.py   (writes results/3_analysis/figures/fig_framework.png)
 """
+import glob
 import os
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
-plt.rcParams.update({"font.family": "serif",
-                     "font.serif": ["TeX Gyre Termes", "Times New Roman", "Liberation Serif", "DejaVu Serif"],
-                     "mathtext.fontset": "stix"})
+SERIF = ["TeX Gyre Termes", "Times New Roman", "Liberation Serif", "DejaVu Serif"]
+
+
+def _has_font(name):
+    try:
+        path = font_manager.findfont(font_manager.FontProperties(family=name), fallback_to_default=False)
+    except ValueError:
+        return False
+    return os.path.isfile(path)  # a stale font cache can list fonts whose files are gone
+
+
+# Register the STIX fonts shipped with matplotlib so math text renders even with a stale font cache.
+for _f in glob.glob(os.path.join(matplotlib.get_data_path(), "fonts", "ttf", "STIX*.ttf")):
+    font_manager.fontManager.addfont(_f)
+
+plt.rcParams.update({"font.family": "serif", "font.serif": SERIF})
+if _has_font("STIXGeneral"):
+    plt.rcParams["mathtext.fontset"] = "stix"
+else:
+    # Some matplotlib builds ship without STIX: set math text in the same serif font as the labels.
+    _serif = next((f for f in SERIF if _has_font(f)), "DejaVu Serif")
+    plt.rcParams.update({"mathtext.fontset": "custom", "mathtext.rm": _serif,
+                         "mathtext.it": _serif + ":italic", "mathtext.bf": _serif + ":bold",
+                         "mathtext.sf": _serif, "mathtext.cal": _serif + ":italic", "mathtext.tt": _serif,
+                         "mathtext.fallback": None})
 
 OUT = os.environ.get("FIG_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "results", "3_analysis", "figures")
 FS = 11.5          # ukuran huruf isi kotak
@@ -85,7 +109,7 @@ panel(3.85, 0.10, 19.25, 2.35, r"$\bf{OFFLINE\ EVALUATION}$ (labels read once)",
 # ---------- DATA
 box("BEN", 1.90, 6.20, 3.40, 0.95, ["Six benchmarks", "public-label splits"], "data")
 box("SMP", 1.90, 4.75, 3.40, 1.25, ["Sample once", "150 items per dataset, seed 11", "900 items, same for all models"], "data")
-box("TST", 1.90, 3.05, 3.40, 1.25, ["Evaluation items", "no training or tuning split,", "each item scored once"], "data")
+box("TST", 1.90, 3.05, 3.40, 1.25, ["Evaluation items", "no training split,", "each item scored once"], "data")
 
 # ---------- DEPLOYMENT
 box("IN", 5.20, 4.05, 2.30, 0.95, [r"Query $x$", "question text only"], "inp")
@@ -147,4 +171,4 @@ path([(15.40, D("RH")), (15.40, T("EV"))], dashed=True)
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig.savefig(os.path.join(OUT, "fig_framework.png"), dpi=300, bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(os.path.join(OUT, "fig_framework.png"), dpi=600, bbox_inches="tight", pad_inches=0.03)

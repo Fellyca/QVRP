@@ -11,11 +11,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 assert torch.cuda.is_available(), "GPU tidak terdeteksi"
 print("GPU:", torch.cuda.get_device_name(0), "| memori", round(torch.cuda.get_device_properties(0).total_memory / 1e9, 1), "GB",
       "| torch", torch.__version__, "| CUDA", torch.version.cuda)
-q = json.load(open(os.path.join(HERE, "questions.json")))
+q = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))
 assert len(q) == 900, f"questions.json berisi {len(q)} soal, seharusnya 900"
 token = os.environ.get("HF_TOKEN") or None
 bad = []
-for cfg in json.load(open(os.path.join(HERE, "models.json"))):
+for cfg in json.load(open(os.path.join(HERE, "models.json"), encoding="utf-8")):
     try:
         tok = load_tokenizer(cfg["repo"], cfg.get("revision"), cfg.get("loader"), token)
         p = build_prompt(tok, q[0], "direct")

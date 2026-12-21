@@ -40,7 +40,7 @@ os.makedirs(FIG, exist_ok=True)
 NUM = {}
 
 # ============================================================================== 1. tabel per soal
-Q = pd.DataFrame(json.load(open(os.path.join(RESULTS, "questions.json")))).set_index("qid")
+Q = pd.DataFrame(json.load(open(os.path.join(RESULTS, "questions.json"), encoding="utf-8"))).set_index("qid")
 G = pd.read_csv(os.path.join(RESULTS, "1_generation", "generation.csv"), dtype={"pred": str, "step0_token": str})
 C = pd.read_csv(os.path.join(RESULTS, "2_controls", "controls.csv"), dtype={"pred": str, "step0_token": str})
 for df in (G, C):
@@ -106,7 +106,7 @@ for m in MODELS:
 
     def disagree(v):
         x = cm[cm.variant == v].pivot_table(index="qid", columns="sample", values="pred", aggfunc="first").reindex(q)
-        return pd.concat([(x[s].isna() | (x[s] != d.pred_A)).astype(float) for s in x.columns], axis=1).mean(1)
+        return pd.concat([(x[s].isna() | (x[s] != d.pred_A)).astype(float) for s in x.columns], axis=1).mean(axis=1)
 
     d["SC"] = disagree("dsc").values
     d["Pert_shuffle"], d["Pert_system"] = disagree("dshuffle").values, disagree("dsysalt").values
@@ -140,7 +140,7 @@ def f3(v):
 
 def save(name, df, rows):
     df.to_csv(os.path.join(TAB, f"{name}.csv"))
-    open(os.path.join(TAB, f"{name}.tex"), "w").write("\n".join(rows) + "\n")
+    open(os.path.join(TAB, f"{name}.tex"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
 
 
 def row(cells):
@@ -464,7 +464,7 @@ rows = [row([n, f"{SPm.at[s, 'aurc']:.4f}", f"{SPm.at[s, 'div80']:.2f}", f"{SPm.
              f3(SPm.at[s, "err_auroc"]), f"{SPm.at[s, 'acc80']:.2f}"]) for n, s in SELT]
 save("tab_selective", SPm, rows)
 # kurva risk-coverage rata-rata
-fig, ax = plt.subplots(figsize=(3.5, 2.7), dpi=300)
+fig, ax = plt.subplots(figsize=(3.5, 2.7), dpi=600)
 STY = {"H": ("QVRP-Hybrid", "#1f4e9c", "-"), "Conf": ("Confidence", "#c4501b", "-"), "H_SC": ("SC + confidence", "#5b8f3a", "--"),
        "H_Pert": ("Perturbation + confidence", "#7a5aa6", "--"), "Random": ("Random", "#8a8a8a", ":")}
 for s, (lab, col, ls) in STY.items():
@@ -531,7 +531,7 @@ NUM["datasets"] = dict(H_best=int(sum(1 for _, r in DS.iterrows() if r.H >= max(
 # heatmap divergensi
 HM = P.pivot_table(index="model", columns="dataset", values="y", aggfunc="mean").reindex(MODELS)[list(DATASETS)] * 100
 HM["All"] = P.groupby("model").y.mean().reindex(MODELS) * 100
-fig, ax = plt.subplots(figsize=(3.5, 3.0), dpi=300)
+fig, ax = plt.subplots(figsize=(3.5, 3.0), dpi=600)
 im = ax.imshow(HM.values, cmap="Blues", vmin=0, vmax=max(30, HM.values.max()), aspect="auto")
 ax.set_xticks(range(HM.shape[1]), [DATASETS.get(c, c).replace(" (MC1)", "") for c in HM.columns], rotation=35, ha="right", fontsize=8)
 ax.set_yticks(range(HM.shape[0]), [NICE[m] for m in MODELS], fontsize=8)
@@ -567,7 +567,7 @@ NUM["noise"] = dict(F_flip_mean=round(NZ.F_flip.mean(), 2), F_flip_max=round(NZ.
                     p_stable=round(float(wilcoxon(NZ.H_st, NZ.C_st).pvalue), 4))
 
 # ============================================================================== 15. forest plot per model
-fig, axes = plt.subplots(1, 4, figsize=(7.2, 3.3), dpi=300, sharey=True)
+fig, axes = plt.subplots(1, 4, figsize=(7.2, 3.3), dpi=600, sharey=True)
 PAIRS = [("H", "Conf", "Hybrid vs. confidence"), ("H", "H_SC", "Hybrid vs. SC + conf."),
          ("D", "SC", "Discrete vs. self-consistency"), ("D", "Pert", "Discrete vs. perturbation")]
 for ax, (a, b, title) in zip(axes, PAIRS):
@@ -610,7 +610,7 @@ for k, c in cases.items():
         r = pick.iloc[0]
         ex[k] = dict(qid=r.qid, dataset=r.dataset, gold=r.gold, F=r.pred_F, A=r.pred_A, B=r.pred_B, C=r.pred_C, D=r.D,
                      conf=round(1 - r.Conf, 3), text=Q.at[r.qid, "prompt_question"])
-json.dump(ex, open(os.path.join(TAB, "examples.json"), "w"), indent=1)
+json.dump(ex, open(os.path.join(TAB, "examples.json"), "w", encoding="utf-8"), indent=1)
 NUM["examples_counts"] = {k: int(len(c)) for k, c in cases.items()}
 
 # ============================================================================== 17. komplementaritas di soal yang paling tidak yakin
@@ -685,5 +685,5 @@ NUM["cost"] = dict(n_items=int(CO[CO.method == "A_only"].n.iloc[0]),
 
 # ============================================================================== simpan
 NUM["auroc_table"] = {idx: {s: round(A.at[idx, s], 3) for s in MAIN + ["H_SC", "H_Pert", "H_S", "H_Pr", "H3"]} for idx in A.index}
-json.dump(NUM, open(os.path.join(OUT, "numbers.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+json.dump(NUM, open(os.path.join(OUT, "numbers.json"), "w", encoding="utf-8"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 print(json.dumps({k: NUM[k] for k in ["data", "auroc_mean", "selective"]}, indent=1, default=str)[:4000])
