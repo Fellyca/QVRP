@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24582767.svg)](https://doi.org/10.5281/zenodo.24582767)
 
-Code, per-question results, and analysis scripts for the paper by Fellyca Effendi, Dwi Sunaryono, Bilqis Amaliah, and Wawan Firgiawan, Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia.
+Code, per-question results, and analysis scripts for the paper by Fellyca Effendi, Dwi Sunaryono, Bilqis Amaliah, Wawan Firgiawan, and Alief Flostyo Zulfiqor Roshif, Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia.
 
 A 4-bit model can answer differently from its 16-bit version, and without a 16-bit copy at serving time an operator cannot tell which answers changed. The Quant-Variant Risk Probe (QVRP) estimates this risk per query by comparing the deployed model (NF4 with double quantization) with two probes built from the same weights: FP4 with double quantization and NF4 without double quantization. QVRP needs no training, no labels, and no 16-bit weights at inference. Disagreement is measured on final answers (QVRP-Discrete), on the probability of the deployed answer (QVRP-Prob), and on the answer-letter distribution (QVRP-Soft). QVRP-Hybrid combines QVRP-Discrete with deployed confidence through a label-free rank average.
 
